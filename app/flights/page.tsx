@@ -89,9 +89,15 @@ export default async function FlightsPage({
               className="flex flex-wrap items-center justify-between gap-3 rounded border p-4"
             >
               <div>
-                <p className="text-lg font-medium">
+                {/* <p className="text-lg font-medium">
                   {flight.origin} → {flight.destination}
-                </p>
+                </p> */}
+                <Link
+                  href={`/flights/${flight.id}`}
+                  className="text-lg font-medium underline"
+                >
+                  {flight.origin} -- {flight.destination}
+                </Link>
                 <p className="text-sm opacity-70">
                   {formatDateTime(flight.departure_time)}
                 </p>

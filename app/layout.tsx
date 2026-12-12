@@ -1,4 +1,5 @@
 // app/layout.tsx
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Header from "./components/Header";
 
@@ -15,7 +16,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Header />
+        <Suspense
+          fallback={
+            <div className="h-14">
+              <Header />
+            </div>
+          }
+        ></Suspense>
+
         {children}
       </body>
     </html>

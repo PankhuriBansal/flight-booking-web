@@ -37,9 +37,31 @@ export type FieldError = {
 };
 
 // Login/signup form ka result (Server Action se form tak)
-export type FormState = |{
-  error?: string;
+export type FormState =
+  | {
+      error?: string;
       fieldErrors?: Record<string, string>;
       values?: { name?: string; email?: string };
+    }
+  | undefined;
 
-}| undefined
+export type BookingStatus = "confirmed" | "cancelled" | "pending";
+export type Booking = {
+  id: number;
+  user_id: number;
+  flight_id: number;
+  status: BookingStatus;
+  created_at: string;
+};
+
+export type BookingDetails = {
+  booking_id: number;
+  status: BookingStatus;
+  booked_at: string;
+  user_name: string;
+  user_email: string;
+  origin: string;
+  destination: string;
+  departure_time: string;
+  price: number;
+};

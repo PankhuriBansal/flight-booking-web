@@ -1,40 +1,27 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { logout } from "@/app/actions/auth";
 import { getCurrentUser } from "../lib/auth";
-import type { AuthUser } from "../lib/types";
 
-export default async function Header() {
-  let user: AuthUser | null = null;
-  try {
-    user = await getCurrentUser();
-  } catch {
-    // API band ho to header logged-out dikhaye, page apna error khud dikhayega
-  }
+async function HeaderContent() {
+  const user = await getCurrentUser(); // yahi fetch karta hai
 
   return (
-    <header className="border-b">
-      <nav className="mx-auto flex max-w-4xl items-center justify-between p-4">
-        <Link href="/flights" className="font-semibold">
-          ✈ Flight Booking
-        </Link>
-        <div className="flex items-center gap-4 text-sm">
-          {user ? (
-            <>
-              <span>Hi, {user.name}</span>
-              <form action={logout}>
-                <button type="submit" className="underline">
-                  Log out
-                </button>
-              </form>
-            </>
-          ) : (
-            <>
-              <Link href="/login">Log in</Link>
-              <Link href="/signup">Sign up</Link>
-            </>
-          )}
-        </div>
+    <>
+      {/* tumhara existing Header ka JSX yahan aayega (user ke hisaab se links/logout) */}
+      <nav className="flex items-center gap-4">
+        <Link href="/">Home</Link>
+        {user ? <span>{user.name}</span> : <Link href="/login">Log in</Link>}
       </nav>
+    </>
+  );
+}
+
+export default function Header() {
+  return (
+    <header className="h-14 border-b px-6 flex items-center">
+      <Suspense fallback={null}>
+        <HeaderContent />
+      </Suspense>
     </header>
   );
 }

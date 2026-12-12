@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { api, ApiError, TOKEN_COOKIE } from "../lib/api";
 import type { AuthResponse, FormState } from "../lib/types";
+import { safeNext } from "../lib/redirect";
 
 async function setSession(token: string): Promise<void> {
   const store = await cookies();
@@ -28,6 +29,7 @@ export async function login(
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
+  const next = safeNext(String(formData.get("next") ?? ""));
   let result: AuthResponse;
   try {
     result = await api<AuthResponse>("/auth/login", {
@@ -46,7 +48,7 @@ export async function login(
     throw err;
   }
   await setSession(result.token);
-  redirect("/flights");
+  redirect(next);
 }
 
 export async function signup(
@@ -57,6 +59,7 @@ export async function signup(
   const email = String(formData?.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
+  const next = safeNext(String(formData.get("next") ?? ""));
   let result: AuthResponse;
   try {
     result = await api<AuthResponse>("/auth/signup", {
@@ -75,7 +78,7 @@ export async function signup(
     throw err;
   }
   await setSession(result.token);
-  redirect("/flights");
+  redirect(next);
 }
 
 export async function logout(): Promise<void> {
