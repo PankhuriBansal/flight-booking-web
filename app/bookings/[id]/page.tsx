@@ -4,6 +4,8 @@ import { api, ApiError } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import { formatDateTime, formatPrice } from "@/lib/format";
 import type { BookingDetails } from "@/lib/types";
+import CancelButton from "@/components/CancelButton";
+import StatusBadge from "@/components/StatusBadge";
 
 export default async function BookingPage({
   params,
@@ -55,7 +57,9 @@ export default async function BookingPage({
         </div>
         <div className="flex justify-between border-b pb-2">
           <dt className="opacity-70">Status</dt>
-          <dd className="capitalize">{booking.status}</dd>
+          <dd>
+            <StatusBadge status={booking.status} />
+          </dd>
         </div>
         <div className="flex justify-between border-b pb-2">
           <dt className="opacity-70">Booked on</dt>
@@ -68,10 +72,25 @@ export default async function BookingPage({
           </dd>
         </div>
       </dl>
+      {booking.status === "confirmed" && (
+        <div className="mt-6">
+          <CancelButton bookingId={booking.booking_id} />
+        </div>
+      )}
 
-      <Link href="/flights" className="mt-6 inline-block underline">
+      <div className="mt-6 flex gap-4 text-sm">
+        <Link href="/bookings" className="underline">
+          {" "}
+          My Bookings{" "}
+        </Link>
+        <Link href="/bookings" className="underline">
+          Book More flights
+        </Link>
+      </div>
+
+      {/* <Link href="/flights" className="mt-6 inline-block underline">
         Browse more flights
-      </Link>
+      </Link> */}
     </main>
   );
 }

@@ -6,6 +6,8 @@ import { safeNext } from "../lib/redirect";
 
 type SearchParams = Promise<{ next?: string | string[] }>;
 
+export const metadata = { title: "Sign Up" };
+
 async function SignupContent({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
   const raw = Array.isArray(sp.next) ? sp.next[0] : sp.next;
@@ -27,7 +29,9 @@ export default function SignupPage({
   return (
     <main className="mx-auto max-w-sm p-6">
       <h1 className="text-2xl font-semibold">Create an account</h1>
-      <Suspense fallback={<p className="mt-6 text-sm opacity-70">Loading...</p>}>
+      <Suspense
+        fallback={<p className="mt-6 text-sm opacity-70">Loading...</p>}
+      >
         <SignupContent searchParams={searchParams} />
       </Suspense>
     </main>

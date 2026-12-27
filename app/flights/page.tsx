@@ -8,6 +8,8 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const one = (value: string | string[] | undefined): string | undefined =>
   Array.isArray(value) ? value[0] : value;
 
+export const metadata = { title: "Flights" };
+
 export default async function FlightsPage({
   searchParams,
 }: {
@@ -116,7 +118,7 @@ export default async function FlightsPage({
       )}
 
       {meta.totalPages > 1 && (
-        <nav className="mt-6 flex items-center justify-between text-sm">
+        <nav aira-label="Pagination" className="mt-6 flex items-center justify-between text-sm">
           {meta.page > 1 ? (
             <Link href={pageHref(meta.page - 1)} className="underline">
               ← Previous

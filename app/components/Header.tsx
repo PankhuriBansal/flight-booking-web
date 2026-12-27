@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getCurrentUser } from "../lib/auth";
+import { logout } from "../actions/auth";
 
 async function HeaderContent() {
   const user = await getCurrentUser(); // yahi fetch karta hai
@@ -8,9 +9,24 @@ async function HeaderContent() {
   return (
     <>
       {/* tumhara existing Header ka JSX yahan aayega (user ke hisaab se links/logout) */}
-      <nav className="flex items-center gap-4">
+      <nav aria-label="Main" className="flex items-center gap-4">
         <Link href="/">Home</Link>
-        {user ? <span>{user.name}</span> : <Link href="/login">Log in</Link>}
+        {user ? (
+          <>
+            <Link href="/bookings">My bookings</Link>
+            <span>{user.name}</span>
+            <form action={logout}>
+              <button type="submit" className="underline">
+                Log out
+              </button>
+            </form>
+          </>
+        ) : (
+          <>
+            <Link href="/login">Log in</Link>
+            <Link href="/signup">Sign Up</Link>
+          </>
+        )}{" "}
       </nav>
     </>
   );

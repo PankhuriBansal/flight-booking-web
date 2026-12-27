@@ -4,6 +4,8 @@ import LoginForm from "../components/LoginForm";
 import { getCurrentUser } from "../lib/auth";
 import { safeNext } from "../lib/redirect";
 
+export const metadata = {title: "Log in"}
+
 type SearchParams = Promise<{ next?: string | string[] }>;
 
 async function LoginContent({ searchParams }: { searchParams: SearchParams }) {

@@ -23,10 +23,14 @@ export default function LoginForm({ next }: { next: string }) {
             required
             autoComplete="email"
             defaultValue={state?.values?.email}
+            aria-invalid={state?.fieldErrors?.email ? true : undefined}
+            aria-describedby={
+              state?.fieldErrors?.email ? "email-error" : undefined
+            }
             className="mt-1 w-full rounded border bg-transparent px-3 py-2"
           />
           {state?.fieldErrors?.email && (
-            <p className="mt-1 text-sm text-red-600">
+            <p id="email-error" className="mt-1 text-sm text-red-600">
               {state.fieldErrors.email}
             </p>
           )}
